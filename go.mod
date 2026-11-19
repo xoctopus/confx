@@ -36,12 +36,11 @@ require (
 	github.com/xoctopus/concx v0.2.3
 	// +skill:genx
 	github.com/xoctopus/genx v0.3.9
-	github.com/xoctopus/sfid v0.1.0
 	// +skill:sqlx
 	github.com/xoctopus/sqlx v0.4.4
 	// +skill:logx
 	// +skill:testx
-	github.com/xoctopus/x v0.6.2
+	github.com/xoctopus/x v0.6.3
 	// otel
 	go.opentelemetry.io/otel v1.47.0
 	// otel

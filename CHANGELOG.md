@@ -1,8 +1,18 @@
 
 <a name="HEAD"></a>
-## [HEAD](https://github.com/xoctopus/confx/compare/v0.6.3-rc2...HEAD)
+## [HEAD](https://github.com/xoctopus/confx/compare/v0.6.3-rc3...HEAD)
 
 > 0001-01-01
+
+
+<a name="v0.6.3-rc3"></a>
+## [v0.6.3-rc3](https://github.com/xoctopus/confx/compare/v0.6.3-rc2...v0.6.3-rc3)
+
+> 2026-11-13
+
+### Chore
+
+* **deps:** switch logx to x/logx and bump x to v0.6.2
 
 
 <a name="v0.6.3-rc2"></a>

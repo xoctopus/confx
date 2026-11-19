@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/xoctopus/sfid/pkg/sfid"
 	"github.com/xoctopus/x/contextx"
 	"github.com/xoctopus/x/logx"
 	"github.com/xoctopus/x/misc/retry"
+	"github.com/xoctopus/x/sfid"
 
 	"github.com/xoctopus/confx/pkg/types"
 )
