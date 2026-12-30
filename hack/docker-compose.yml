@@ -1,8 +1,7 @@
 services:
   redis:
-    image: redis:latest
+    image: redis:8.12.2
     container_name: redis_confx
-    platform: linux/amd64
     restart: always
     volumes:
       - ../pkg/conftls/testdata:/tls:ro
@@ -29,7 +28,6 @@ services:
   pulsar:
     image: apachepulsar/pulsar:4.1.0
     container_name: pulsar_confx
-    platform: linux/amd64
     restart: always
     command: bin/pulsar standalone
     ports:
@@ -37,7 +35,7 @@ services:
       - "18080:8080"
 
   mysql:
-    image: mysql:latest
+    image: mysql:8.4.13
     container_name: mysql_confx
     environment:
       MYSQL_ROOT_PASSWORD: ""
@@ -52,6 +50,13 @@ services:
       - ./scripts/xxl.sql:/docker-entrypoint-initdb.d/init_xxl.sql
       - ../pkg/conftls/testdata:/tls:ro
       - ./scripts/mysql.cnf:/etc/mysql/conf.d/ssl.cnf:ro
+    restart: always
+
+  tidb:
+    image: pingcap/tidb:v8.5.1
+    container_name: tidb_confx
+    ports:
+      - "14000:4000"
     restart: always
 
   postgres:
@@ -159,7 +164,7 @@ services:
         ipv4_address: 172.30.80.3
 
   doris-init:
-    image: mysql:latest
+    image: mysql:8.4.13
     container_name: doris_init
     depends_on:
       - doris-manager
@@ -173,7 +178,6 @@ services:
   rabbitmq:
     image: rabbitmq:3.13-management
     container_name: rabbitmq_confx
-    platform: linux/amd64
     restart: always
     environment:
       RABBITMQ_DEFAULT_USER: guest

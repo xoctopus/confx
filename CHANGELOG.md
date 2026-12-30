@@ -2,7 +2,11 @@
 <a name="HEAD"></a>
 ## [HEAD](https://github.com/xoctopus/confx/compare/v0.6.3-rc3...HEAD)
 
-> 0001-01-01
+> 2026-11-19
+
+### Chore
+
+* **deps:** switch sfid to x/sfid and bump x to v0.6.3
 
 
 <a name="v0.6.3-rc3"></a>

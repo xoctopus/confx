@@ -15,8 +15,8 @@ import (
 )
 
 var retrier = &retry.Retry{
-	Repeats:  10,
-	Interval: 3 * time.Second,
+	Repeats:  30,
+	Interval: 2 * time.Second,
 }
 
 func Check(t testing.TB) {

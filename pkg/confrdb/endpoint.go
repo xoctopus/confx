@@ -45,6 +45,7 @@ type endpoint[A any] struct {
 
 type (
 	EndpointMySQL    = endpoint[option.MySQL]
+	EndpointTiDB     = endpoint[option.TiDB]
 	EndpointPostgres = endpoint[option.Postgres]
 	EndpointSQLite   = endpoint[option.SQLite]
 	EndpointDuckDB   = endpoint[option.DuckDB]
@@ -72,7 +73,7 @@ func (d *endpoint[A]) Init(ctx context.Context) error {
 		return nil
 	}
 
-	if x, ok := any(d.Option).(option.Overwriter); ok {
+	if x, ok := any(&d.Option.AdaptorOption).(option.Overwriter); ok {
 		x.Overwrite()
 	}
 
@@ -80,7 +81,7 @@ func (d *endpoint[A]) Init(ctx context.Context) error {
 		return fmt.Errorf("failed to init main endpoint: %w", err)
 	}
 
-	if x, ok := any(d.Option.AdaptorOption).(option.TLSConfigPatcher); ok && !d.Endpoint.Cert.IsZero() {
+	if x, ok := any(&d.Option.AdaptorOption).(option.TLSConfigPatcher); ok && !d.Endpoint.Cert.IsZero() {
 		if err := x.WithTLS(d.Endpoint.Cert.Config()); err != nil {
 			return fmt.Errorf("failed to patch tls config for adaptor: %w", err)
 		}
@@ -97,10 +98,8 @@ func (d *endpoint[A]) Init(ctx context.Context) error {
 	d.Option.Apply(d.db.D())
 
 	if !d.Readonly.IsZero() {
-		if !d.Readonly.IsZero() {
-			if err = d.Readonly.Init(); err != nil {
-				return fmt.Errorf("failed to init readonly endpoint: %w", err)
-			}
+		if err = d.Readonly.Init(); err != nil {
+			return fmt.Errorf("failed to init readonly endpoint: %w", err)
 		}
 		// readonly endpoint
 		ro := d.Readonly

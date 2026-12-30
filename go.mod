@@ -37,7 +37,7 @@ require (
 	// +skill:genx
 	github.com/xoctopus/genx v0.3.9
 	// +skill:sqlx
-	github.com/xoctopus/sqlx v0.4.4
+	github.com/xoctopus/sqlx v0.4.8
 	// +skill:logx
 	// +skill:testx
 	github.com/xoctopus/x v0.6.3
@@ -65,7 +65,7 @@ require (
 	go.opentelemetry.io/otel/trace v1.47.0
 	// zap logger for stashing
 	go.uber.org/zap v1.28.0
-	golang.org/x/sync v0.23.0
+	golang.org/x/sync v0.24.0
 	gopkg.in/yaml.v3 v3.0.1
 	// rdb:sqlite
 	modernc.org/sqlite v1.60.1
@@ -120,7 +120,6 @@ require (
 	github.com/sirupsen/logrus v1.9.4 // indirect
 	github.com/spaolacci/murmur3 v1.1.0 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
-	github.com/xoctopus/logx v0.3.8 // indirect
 	github.com/xoctopus/pkgx v0.4.4 // indirect
 	github.com/xoctopus/typx v0.4.7 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
@@ -131,9 +130,9 @@ require (
 	golang.org/x/mod v0.41.0 // indirect
 	golang.org/x/net v0.59.0 // indirect
 	golang.org/x/oauth2 v0.37.0 // indirect
-	golang.org/x/sys v0.48.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
 	golang.org/x/text v0.42.0 // indirect
-	golang.org/x/tools v0.50.0 // indirect
+	golang.org/x/tools v0.51.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261005182115-fad411399dd8 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261005182115-fad411399dd8 // indirect
 	google.golang.org/grpc v1.84.0 // indirect

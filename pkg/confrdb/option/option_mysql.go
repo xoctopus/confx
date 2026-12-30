@@ -14,7 +14,7 @@ type MySQL struct {
 	Charset           string
 	Collation         string
 	InterpolateParams bool           `url:",default=true"`
-	Loc               string         `url:",defualt=Asia/Shanghai"`
+	Loc               string         `url:",default=Asia/Shanghai"`
 	MultiStatements   bool           `url:",default=true"`
 	ParseTime         bool           `url:",default=true"`
 	Timeout           types.Duration `url:",default=2s"`
