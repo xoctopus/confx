@@ -37,7 +37,7 @@ require (
 	// +skill:genx
 	github.com/xoctopus/genx v0.3.9
 	// +skill:sqlx
-	github.com/xoctopus/sqlx v0.4.8
+	github.com/xoctopus/sqlx v0.4.9-rc4
 	// +skill:logx
 	// +skill:testx
 	github.com/xoctopus/x v0.6.3

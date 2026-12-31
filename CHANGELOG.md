@@ -1,12 +1,22 @@
 
 <a name="HEAD"></a>
-## [HEAD](https://github.com/xoctopus/confx/compare/v0.6.3-rc3...HEAD)
+## [HEAD](https://github.com/xoctopus/confx/compare/v0.6.3...HEAD)
 
-> 2026-11-19
+> 0001-01-01
+
+
+<a name="v0.6.3"></a>
+## [v0.6.3](https://github.com/xoctopus/confx/compare/v0.6.3-rc3...v0.6.3)
+
+> 2026-12-30
 
 ### Chore
 
 * **deps:** switch sfid to x/sfid and bump x to v0.6.3
+
+### Feat
+
+* **confrdb:** add TiDB endpoint support and fix adaptor option hooks
 
 
 <a name="v0.6.3-rc3"></a>

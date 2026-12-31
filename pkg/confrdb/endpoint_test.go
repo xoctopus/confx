@@ -38,23 +38,6 @@ func TestEndpoint_InitHooks(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 
-	t.Run("Overwriter", func(t *testing.T) {
-		ep := &confrdb.EndpointTiDB{
-			Endpoint: types.Endpoint[confrdb.Option[option.TiDB]]{
-				Address: "tidb://root@127.0.0.1:1/test",
-				Option: confrdb.Option[option.TiDB]{
-					AdaptorOption: option.TiDB{
-						InterpolateParams: false,
-					},
-				},
-			},
-		}
-		err := ep.Init(ctx)
-		Expect(t, err, Failed())
-		Expect(t, ep.Option.AdaptorOption.InterpolateParams, BeTrue())
-		Expect(t, ep.Endpoint.String(), ContainsSubString("interpolateParams=true"))
-	})
-
 	t.Run("TLSConfigPatcher", func(t *testing.T) {
 		cert := conftls.X509KeyPair{
 			Key: "../conftls/testdata/client.key",

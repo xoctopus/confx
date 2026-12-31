@@ -22,6 +22,8 @@ func TestOption(t *testing.T) {
 	Expect(t, err, Succeed())
 
 	Expect(t, uv1.Encode(), Equal(uv2.Encode()))
+	Expect(t, uv1.Has("clientFoundRows"), BeFalse())
+	Expect(t, uv1.Has("interpolateParams"), BeFalse())
 	Expect(t, uv1.Get("loc"), Equal("Asia/Shanghai"))
 
 	t.Run("TiDB", func(t *testing.T) {
@@ -36,6 +38,8 @@ func TestOption(t *testing.T) {
 		Expect(t, err, Succeed())
 
 		Expect(t, tuv1.Encode(), Equal(tuv2.Encode()))
+		Expect(t, tuv1.Has("clientFoundRows"), BeFalse())
+		Expect(t, tuv1.Has("interpolateParams"), BeFalse())
 		Expect(t, tuv1.Get("loc"), Equal("Asia/Shanghai"))
 	})
 }

@@ -11,20 +11,15 @@ import (
 )
 
 type MySQL struct {
-	Charset           string
-	Collation         string
-	InterpolateParams bool           `url:",default=true"`
-	Loc               string         `url:",default=Asia/Shanghai"`
-	MultiStatements   bool           `url:",default=true"`
-	ParseTime         bool           `url:",default=true"`
-	Timeout           types.Duration `url:",default=2s"`
-	ReadTimeout       types.Duration `url:",default=30s"`
-	WriteTimeout      types.Duration `url:",default=10s"`
-	TLS               string         `url:",default=false"`
-}
-
-func (o *MySQL) Overwrite() {
-	o.InterpolateParams = true
+	Charset         string
+	Collation       string
+	Loc             string         `url:",default=Asia/Shanghai"`
+	MultiStatements bool           `url:",default=true"`
+	ParseTime       bool           `url:",default=true"`
+	Timeout         types.Duration `url:",default=2s"`
+	ReadTimeout     types.Duration `url:",default=30s"`
+	WriteTimeout    types.Duration `url:",default=10s"`
+	TLS             string         `url:",default=false"`
 }
 
 func (o *MySQL) SetDefault() {
